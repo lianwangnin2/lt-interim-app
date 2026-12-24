@@ -1,7 +1,7 @@
 // 離線快取：第一次連網開啟後，之後沒有網路也能使用。
 // 有網路時會在背景抓新版，下次開啟就是新版。
 const ED = 'lt-interim-preview-';
-const CACHE = ED + '202612231613';
+const CACHE = ED + '202612240259';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
